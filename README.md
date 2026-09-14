@@ -42,7 +42,7 @@ and **anticipates** everything around a property portfolio.
 - **AI:** OpenAI via Edge Functions — RAG with pgvector, OCR on upload, weekly briefs
 - **Storage:** Supabase Storage (+ Cloudinary hook point for media optimization)
 - **Email:** Resend (weekly brief + critical notifications)
-- **Hosting:** Supabase EU + Vercel EU (`fra1`/`cdg1`), GitHub CI/CD (dev/staging/main)
+- **Hosting:** Supabase EU + Vercel EU (`fra1`), GitHub CI/CD (dev/staging/main)
 
 ## Quick start (zero config demo)
 
@@ -138,7 +138,8 @@ npm test
 ## CI/CD
 
 - `ci.yml`: typecheck + tests + build on every PR to `dev`/`staging`/`main`
-- `deploy.yml`: Vercel (preview for `dev`/`staging`, production for `main`) + Supabase Edge Functions deploy on staging/main
+- Vercel Git integration: automatic deployments on every push (production for `main`, preview for other branches). Requires linking the repo to a Vercel project once — no deploy secrets needed.
+- Supabase (migrations + Edge Functions) is deployed manually for now: `supabase db push` / `supabase functions deploy` once the Supabase project is set up.
 
 ## Out of V1 (do not add)
 
